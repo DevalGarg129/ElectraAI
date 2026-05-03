@@ -1,0 +1,17 @@
+.env
+
+# Prevent committing credentials, keys, datasets, and large artifacts
+*.pem
+*.key
+*.crt
+*.pfx
+credentials.json
+service-account.json
+*.log
+data/
+datasets/
+models/
+*.ckpt
+*.pt
+*.bin
+mongod.lock

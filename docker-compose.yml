@@ -1,0 +1,74 @@
+services:
+  mongo:
+    image: mongo:latest
+    container_name: electra-mongo
+    command: ["mongod", "--bind_ip_all", "--quiet"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: always
+
+  backend:
+    build: ./backend
+    container_name: electra-backend
+    ports:
+      - "5005:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/electrai
+      - JWT_SECRET=wohiewx843092
+      - GEMINI_API_KEY=AIzaSyBkADHeip1nnAyjaWrl3DoWLzQfvszV75M
+    depends_on:
+      - mongo
+    restart: always
+
+  auth-service:
+    build: ./microservices/auth-service
+    container_name: electra-auth
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - MONGO_URI=mongodb://mongo:27017/electrai
+      - JWT_SECRET=wohiewx843092
+      - GEMINI_API_KEY=AIzaSyBkADHeip1nnAyjaWrl3DoWLzQfvszV75M
+    depends_on:
+      - mongo
+    restart: always
+
+  assistant-service:
+    build: ./microservices/assistant-service
+    container_name: electra-assistant
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - GEMINI_API_KEY=AIzaSyBkADHeip1nnAyjaWrl3DoWLzQfvszV75M
+    depends_on:
+      - mongo
+    restart: always
+
+  analytics-service:
+    build: ./microservices/analytics-service
+    container_name: electra-analytics
+    ports:
+      - "5003:5003"
+    environment:
+      - PORT=5003
+      - MONGO_URI=mongodb://mongo:27017/electrai
+    depends_on:
+      - mongo
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: electra-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  mongo-data:

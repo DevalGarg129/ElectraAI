@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Prevent committing credentials, keys, datasets, and large artifacts
+*.pem
+*.key
+*.crt
+*.pfx
+credentials.json
+service-account.json
+*.log
+data/
+datasets/
+models/
+*.ckpt
+*.pt
+*.bin
+mongod.lock

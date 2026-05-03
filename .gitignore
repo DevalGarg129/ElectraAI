@@ -1,0 +1,87 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+**/.env
+*.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Sensitive and large artifacts
+# environment and credentials
+*.env
+**/.env
+.env.local
+.env.*.local
+
+# Private keys and certificates
+*.pem
+*.key
+*.crt
+*.pfx
+
+# Cloud credentials and config
+.aws/
+.azure/
+.gcloud/
+credentials.json
+service-account.json
+
+# Database and data files
+*.sqlite
+*.db
+mongod.lock
+data/
+datasets/
+downloads/
+
+# Model weights and large ML artifacts
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.h5
+models/
+
+# Logs and runtime files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+nohup.out
+
+# Secrets
+secrets/
+*.secret
+*.env.*
+
